@@ -3,21 +3,12 @@
 
 #include <string>
 #include <vector>
-#include "Move.h"
+#include "move.h"
 
 class Creature {
-protected:
-    std::string name;
-    int maxHealth;
-    int currHealth;
-    int attack;
-    int defense;
-    int speed;
-    std::vector<Move*> moves;
-
 public:
     // constructors and destructor
-    Creature(std::string name, int maxHP, int atk, int def, int spd);
+    Creature(const std::string& name, int maxHP, int atk, int def, int spd);
     virtual ~Creature();
 
     // getters
@@ -39,12 +30,36 @@ public:
 
     // virtual function for derived-classes
     virtual void useSpecialAbility(Creature& target) = 0;
+protected:
+    std::string name_;
+    int maxHP_;
+    int currHP_;
+    int atk_;
+    int def_;
+    int spd_;
+    std::vector<Move*> moves_;
+
 };
 
 // offensive creature (high attack, low defense)
+class Offensive : public Creature {
+public:
+    Offensive(const std::string& name, int maxHP, int atk, int def, int spd);
+    void useSpecialAbility(Creature& target) override;
+};
 
 // defensive creature (high hp and defense, low attack)
+class Defensive : public Creature {
+public:
+    Defensive(const std::string& name, int maxHP, int atk, int def, int spd);
+    void useSpecialAbility(Creature& target) override;
+};
 
 // support creature (moderate stats but buffs other creatures)
+class Support : public Creature {
+public:
+    Support(const std::string& name, int maxHP, int atk, int def, int spd);
+    void useSpecialAbility(Creature& target) override;
+};
 
-#endif
+#endif // CREATURE_H
