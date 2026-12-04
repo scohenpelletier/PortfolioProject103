@@ -95,8 +95,10 @@ Offensive::Offensive(const string& name, int maxHP, int atk, int def, int spd)
     // call default constructor for now
 }
 
+// deals a lot of extra damage
 void Offensive::useSpecialAbility(Creature& target) {
-
+    int damage = atk_ + 15;
+    target.takeDamage(damage);
 }
 
 // ==========================================
@@ -108,8 +110,9 @@ Defensive::Defensive(const string& name, int maxHP, int atk, int def, int spd)
     // call default constructor for now
 }
 
+// massively heals themeslves
 void Defensive::useSpecialAbility(Creature& target) {
-
+    restoreHP(25);
 }
 
 // ==========================================
@@ -121,6 +124,7 @@ Support::Support(const string& name, int maxHP, int atk, int def, int spd)
     // call default constructor for now
 }
 
+// massively heals another creature
 void Support::useSpecialAbility(Creature& target) {
-
+    target.restoreHP(20);
 }
