@@ -1,2 +1,2 @@
 # PortfolioProject103
-Poker!
+Pokemon-style Battle Mechanics
