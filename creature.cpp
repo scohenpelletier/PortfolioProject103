@@ -74,7 +74,7 @@ void Creature::addMove(Move* move) {
 
 // getting a move
 Move* Creature::getMove(int index) const {
-    if (index < 0 || index >= moves_.size()) {
+    if (index < 0 || index >= (int) moves_.size()) {
         return nullptr;
     }
 
