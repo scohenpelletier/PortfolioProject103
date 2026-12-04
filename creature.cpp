@@ -53,7 +53,8 @@ int Creature::getSpeed() const {
 // if damage is smaller than defense, do 1 hp of damage
 // otherwise have defense just reduce damage
 void Creature::takeDamage(int damage) {
-    currHP_ = max(0, currHP_ - (damage - def_));
+    int actualDmg = max(1, damage - def_);
+    currHP_ = max(0, currHP_ - actualDmg);
 }
 
 // restores health, capped at max health

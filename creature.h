@@ -1,9 +1,11 @@
 #ifndef CREATURE_H
 #define CREATURE_H
 
-#include <string>
+#include <iostream>
 #include <vector>
+#include <string>
 #include "move.h"
+
 
 class Creature {
 public:
